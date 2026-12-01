@@ -5,3 +5,7 @@
 ### Day 1: Dusty Shed
 - [text](https://adventofcode.com/2026/day/1)
 - solution
+
+
+## AI usage
+I'd say "AI-assisted". AI tools (mainly VS Code copilot shadow suggestions but possibly agents too) may be used when writing code but all puzzle solutions are my-brain-sourced.
