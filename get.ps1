@@ -3,16 +3,16 @@ param(
     [int]$Number
 )
 
-$url = "https://flipflop.slome.org/2026/$Number/input"
+$url = "https://adventofcode.com/2026/day/$Number/input"
 
-$sessionId = $env:PHPSESSID
+$sessionId = $env:AOCSESSION
 
 if ([string]::IsNullOrEmpty($sessionId)) {
-    Write-Error "PHPSESSID environment variable is not set."
+    Write-Error "AOCSESSION environment variable is not set."
     exit 1
 }
 
-$cookie = New-Object System.Net.Cookie("PHPSESSID", $sessionId, "/", "flipflop.slome.org")
+$cookie = New-Object System.Net.Cookie("session", $sessionId, "/", "adventofcode.com")
 
 $webSession = New-Object Microsoft.PowerShell.Commands.WebRequestSession
 $webSession.Cookies.Add($cookie)
