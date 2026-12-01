@@ -4,7 +4,7 @@
 ## Challenges
 ### Day 1: Dusty Shed
 - [text](https://adventofcode.com/2026/day/1)
-- solution
+- [solution](1.py)
 
 
 ## AI usage
