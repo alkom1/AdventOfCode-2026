@@ -6,6 +6,10 @@
 - [text](https://adventofcode.com/2026/day/1)
 - [solution](1.py)
 
+### Day 2: Fulminating Farmland
+- [text](https://adventofcode.com/2026/day/2)
+- [solution](2.py)
+
 
 ## AI usage
 I'd say "AI-assisted". AI tools (mainly VS Code copilot shadow suggestions but possibly agents too) may be used when writing code but all puzzle solutions are my-brain-sourced.
