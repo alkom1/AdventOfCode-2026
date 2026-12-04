@@ -14,6 +14,9 @@
 - [text](https://adventofcode.com/2026/day/3)
 - [solution](3.py)
 
+### Day 4: Perilous Pier
+- [text](https://adventofcode.com/2026/day/4)
+- [solution](4.py)
 
 ## AI usage
 I'd say "AI-assisted". AI tools (mainly VS Code copilot shadow suggestions but possibly agents too) may be used when writing code but all puzzle solutions are my-brain-sourced.
