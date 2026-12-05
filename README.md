@@ -18,5 +18,9 @@
 - [text](https://adventofcode.com/2026/day/4)
 - [solution](4.py)
 
+### Day 5: Rhythmic Factory
+- [text](https://adventofcode.com/2026/day/5)
+- [solution](5.py)
+
 ## AI usage
 I'd say "AI-assisted". AI tools (mainly VS Code copilot shadow suggestions but possibly agents too) may be used when writing code but all puzzle solutions are my-brain-sourced.
