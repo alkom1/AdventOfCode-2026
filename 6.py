@@ -9,8 +9,8 @@
 # and highest distance from edge is middle light
 # we can also start from corner lights and result should be the same
 
+from collections import deque
 from dataclasses import dataclass
-
 
 @dataclass
 class Light:
@@ -66,10 +66,68 @@ print("part one", set(light.id for light in LIGHTS.values() if light.layer == hi
 # apart from rotations, reflections and translations
 # but that is taken care of by given coordinates
 # so can we somehow calculate the position of the light instead of building it?
+# okay how to build it manually?
+# square of side 41
+
+def build_map() -> list[list[int]]:
+	side = 41
+
+	def bfs(start: int) -> dict[int, int]:
+		dist = {start: 0}
+		queue = deque([start])
+		while queue:
+			current = queue.popleft()
+			for neighbor in LIGHTS[current].connected:
+				if neighbor not in dist:
+					dist[neighbor] = dist[current] + 1
+					queue.append(neighbor)
+		return dist
+
+	corner = next(iter(CORNERS))
+	dist_corner = bfs(corner)
+	adjacent_corner = next(c for c in CORNERS if dist_corner[c] == side - 1)
+	dist_adjacent = bfs(adjacent_corner)
+
+	grid = [[-1] * side for _ in range(side)]
+	for light_id in LIGHTS:
+		x = (dist_corner[light_id] - dist_adjacent[light_id] + side - 1) // 2
+		y = dist_corner[light_id] - x
+		assert grid[x][y] == -1, f"collision at {x},{y}"
+		grid[x][y] = light_id
+	return grid
+
+GRID = build_map()
+
+def transform(
+	x: int,
+	y: int,
+	side: int,
+	rot: int = 0,
+	flip: bool = False,
+	dx: int = 0,
+	dy: int = 0,
+) -> tuple[int, int]:
+	if flip:
+		x = side - 1 - x
+	for _ in range(rot % 4):
+		x, y = y, side - 1 - x
+	return x + dx, y + dy
+
+
+def find_coordinate(light_id: int, grid: list[list[int]] = GRID, **t) -> tuple[int, int] | None:
+	for x, row in enumerate(grid):
+		for y, cell in enumerate(row):
+			if cell == light_id:
+				return transform(x, y, len(grid), **t)
+	return None
+
 # 1 -> 47,30
 # 2 -> 29,59
 # 3 -> 56,35
-# okay how to build it manually?
-# square of side 41
-def layer_from_coordinate(x: int, y: int) -> int:
-	return min(x, y, 40 - x, 40 - y)
+
+# print("1 rot90 flip", find_coordinate(1, rot=1, flip=True, dx=20, dy=26))
+# print("2 rot90 flip", find_coordinate(2, rot=1, flip=True, dx=20, dy=26))
+# print("3 rot90 flip", find_coordinate(3, rot=1, flip=True, dx=20, dy=26))
+
+print("part two", find_coordinate(2026, rot=1, flip=True, dx=20, dy=26))
+
