@@ -22,5 +22,9 @@
 - [text](https://adventofcode.com/2026/day/5)
 - [solution](5.py)
 
+### Day 6: Obscured Airfield
+- [text](https://adventofcode.com/2026/day/6)
+- [solution](6.py)
+
 ## AI usage
 I'd say "AI-assisted". AI tools (mainly VS Code copilot shadow suggestions but possibly agents too) may be used when writing code but all puzzle solutions are my-brain-sourced.
