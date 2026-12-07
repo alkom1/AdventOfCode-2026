@@ -26,5 +26,9 @@
 - [text](https://adventofcode.com/2026/day/6)
 - [solution](6.py)
 
+### Day 7: Lava Flows
+- [text](https://adventofcode.com/2026/day/7)
+- [solution](7.py)
+
 ## AI usage
 I'd say "AI-assisted". AI tools (mainly VS Code copilot shadow suggestions but possibly agents too) may be used when writing code but all puzzle solutions are my-brain-sourced.
