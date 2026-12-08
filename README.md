@@ -30,5 +30,9 @@
 - [text](https://adventofcode.com/2026/day/7)
 - [solution](7.py)
 
+### Day 8: Word Pass
+- [text](https://adventofcode.com/2026/day/8)
+- [solution](8.py)
+
 ## AI usage
 I'd say "AI-assisted". AI tools (mainly VS Code copilot shadow suggestions but possibly agents too) may be used when writing code but all puzzle solutions are my-brain-sourced.
